@@ -1,179 +1,197 @@
 # Aeon Ledger — Atelier Wealth
 
-> **Dashboard de gestão financeira privada com arquitetura PWA e design mobile-first.**  
-> Desenvolvido para o ecossistema *Atelier Wealth Private Banking*.
+> **Dashboard de gestão financeira em Vue.js com Vite e arquitetura SPA.**
+> Migrado para uma aplicação moderna e testável com Vue 3, Vue Router e Vite.
 
 ---
 
 ## Visão Geral
 
-O **Aeon Ledger** é um web-app financeiro de alto padrão que permite ao usuário acompanhar portfólio, despesas, análises patrimoniais e objetivos de longo prazo. O projeto segue uma arquitetura **PWA (Progressive Web App)**, garantindo experiência nativa tanto no navegador quanto instalado diretamente no dispositivo móvel.
+O **Aeon Ledger** é uma aplicação de gestão financeira privada que agora roda como uma **Single Page Application (SPA)** em Vue 3. A navegação foi migrada para o **Vue Router**, e a interface usa CSS global para o layout principal.
 
-### Características principais
+### Estado atual
 
-- 📱 **Mobile-first** — layout responsivo com bottom navigation e FAB para mobile; sidebar e grid para desktop
-- 🔌 **Instalável** — Service Worker + `manifest.json` completo para instalação via Chrome/Edge/Safari
-- ⚡ **Offline-ready** — estratégia Cache-first com fallback de navegação
-- ♿ **Acessível** — uso de `aria-labels`, `roles`, navegação por teclado e `aria-pressed`
-- 🎨 **Design system** — paleta teal *Atelier Wealth*, CSS Custom Properties, metodologia BEM
-
----
-
-## Páginas
-
-| Página | Arquivo | Descrição |
-|---|---|---|
-| **Overview** | `index.html` | Portfólio consolidado, fluxo de caixa, entrada manual e reservas |
-| **Expenses** | `expenses.html` | Adição rápida, busca editorial, histórico e controle de despesas |
-| **Analysis** | `analysis.html` | Fluxo de caixa mensal, comparativo semanal, movimentações recentes |
-| **Goals** | `goals.html` | Objetivos financeiros, metas, insights de alocação e conquistas |
+- ✅ Projeto convertido para **Vue 3 + Vite**
+- ✅ Rotas: `/`, `/expenses`, `/analysis`, `/goals`
+- ✅ Testes unitários com **Jest** e **@vue/test-utils**
+- ✅ Arquivos antigos do site estático movidos para `archived/`
+- ✅ `index.html` é o único ponto de entrada da aplicação
 
 ---
 
-## Estrutura do Projeto
+## Como iniciar
+
+### Instalar dependências
+```bash
+npm install
+```
+
+### Servidor de desenvolvimento
+```bash
+npm run dev
+```
+
+Acesse a aplicação em:
+
+- `http://localhost:5173` (ou a porta indicada pelo Vite)
+
+### Build de produção
+```bash
+npm run build
+```
+
+### Preview de produção
+```bash
+npm run preview
+```
+
+### Executar testes
+```bash
+npm test
+```
+
+---
+
+## Estrutura atual do projeto
 
 ```
-SISTEMA-GESTAO-FINANCEIRA/
+SISTEMA-DE-GESTAO-DE-FINANCAS/
 │
-├── index.html              # Página principal (Overview)
-├── expenses.html           # Controle de despesas
-├── analysis.html           # Análise patrimonial
-├── goals.html              # Objetivos e metas
+├── index.html              # Ponto de entrada da SPA
+├── package.json           # Dependências e scripts do projeto
+├── vite.config.js         # Configuração do Vite
+├── jest.config.cjs        # Configuração do Jest
+├── babel.config.cjs       # Configuração do Babel para testes
+├── .gitignore
 │
-├── manifest.json           # PWA manifest (ícones, shortcuts, display)
-├── sw.js                   # Service Worker (cache-first, offline)
+├── src/
+│   ├── main.js            # Entrada Vue
+│   ├── App.vue            # Layout principal com sidebar e router-view
+│   ├── router.js          # Rotas Vue Router
+│   └── views/
+│       ├── Home.vue
+│       ├── Expenses.vue
+│       ├── Analysis.vue
+│       └── Goals.vue
 │
 ├── css/
-│   ├── global.css          # Design system global (index)
-│   ├── expenses.css        # Estilos da página Expenses
-│   ├── analysis.css        # Estilos da página Analysis
-│   └── goals.css           # Estilos da página Goals
+│   ├── global.css         # Estilos globais e layout principal
+│   ├── expenses.css       # Estilos específicos de Expenses
+│   ├── analysis.css       # Estilos específicos de Analysis
+│   └── goals.css          # Estilos específicos de Goals
 │
-├── js/
-│   ├── main.js             # Script da página Overview
-│   ├── expenses.js         # Script de Expenses (chips, filtros, form)
-│   ├── analysis.js         # Script de Analysis (IntersectionObserver, SVG)
-│   └── goals.js            # Script de Goals (ring progress, barras)
+├── assets/                # Imagens e ícones usados pela aplicação
 │
-└── assets/
-    ├── img/
-    │   └── apartment.png   # Imagem do objetivo "Apartamento Novo"
-    └── icons/
-        ├── icon-96.png     # Ícone PWA 96×96
-        ├── icon-192.png    # Ícone PWA 192×192
-        └── icon-512.png    # Ícone PWA 512×512
+├── js/                    # Testes Jest e testes de unidade para Vue
+│   ├── main.test.js
+│   ├── expenses.test.js
+│   ├── analysis.test.js
+│   └── goals.test.js
+│
+└── archived/              # Arquivos antigos da versão Vanilla JS
+    ├── analysis.html
+    ├── expenses.html
+    ├── goals.html
+    ├── analysis.js
+    ├── expenses.js
+    ├── goals.js
+    └── README.md
 ```
 
 ---
 
-## Stack Técnica
+## Stack técnica
 
 | Camada | Tecnologia |
 |---|---|
-| **Markup** | HTML5 semântico |
-| **Estilo** | CSS3 Vanilla — Custom Properties, Flexbox, Grid |
-| **Scripts** | JavaScript ES6+ (Vue JS) |
-| **Tipografia** | [Inter](https://fonts.google.com/specimen/Inter) via Google Fonts |
-| **PWA** | Web App Manifest + Service Worker (Cache API) |
-| **Metodologia CSS** | BEM (*Block-Element-Modifier*) |
-| **Responsividade** | Mobile-first com `@media (min-width)` |
+| **Framework** | Vue 3 |
+| **Router** | Vue Router 4 |
+| **Build** | Vite |
+| **Testes** | Jest, @vue/test-utils, @vue/vue3-jest |
+| **CSS** | CSS3 Vanilla + variáveis customizadas |
+| **PWA** | manifest.json + Service Worker |
 
 ---
 
-## Responsividade
+## Rodando localmente
 
-O projeto usa uma abordagem **mobile-first** rigorosa:
-
-| Breakpoint | Layout |
-|---|---|
-| `< 768px` | Bottom navigation · FAB button · Cards em coluna única |
-| `768px–1023px` | Tablet — layout intermediário |
-| `≥ 1024px` | Sidebar fixa · Topbar · Grid de 2+ colunas |
-
-Cada página possui **duas versões de layout no mesmo HTML**, controladas por `display: none` via media queries — sem duplicação de lógica de negócio.
-
----
-
-## PWA — Instalação
-
-### No computador (Chrome / Edge)
-1. Abra `index.html` em um servidor local (ex: **Live Server** do VS Code)
-2. Clique no ícone de instalação na barra de endereço
-3. Confirme "Instalar"
-
-### No celular (Android / iOS)
-1. Acesse a URL do servidor pelo browser
-2. Android: menu → "Adicionar à tela inicial"
-3. iOS: botão Compartilhar → "Adicionar à tela de início"
-
-> **Nota:** O Service Worker exige que a aplicação seja servida via `http://` ou `https://`. Abrir diretamente com `file://` não ativa as funcionalidades PWA.
+1. Instale as dependências:
+   ```bash
+   npm install
+   ```
+2. Inicie o servidor de desenvolvimento:
+   ```bash
+   npm run dev
+   ```
+3. Abra o link indicado no terminal.
 
 ---
 
-## Executar Localmente
+## Testes
 
-### Opção 1 — Live Server (VS Code)
+O projeto possui testes para os componentes Vue principais:
+
+- `js/main.test.js`
+- `js/expenses.test.js`
+- `js/analysis.test.js`
+- `js/goals.test.js`
+
+Execute todos com:
 ```bash
-# Instale a extensão "Live Server" no VS Code
-# Clique com o botão direito em index.html → "Open with Live Server"
-```
-
-### Opção 2 — Python (qualquer SO)
-```bash
-# Python 3
-python -m http.server 3000
-
-# Acesse: http://localhost:3000
-```
-
-### Opção 3 — Node.js
-```bash
-npx -y serve .
-
-# Acesse: http://localhost:3000
+npm test
 ```
 
 ---
 
-## Design System
+## Notas sobre arquivos arquivados
 
-### Paleta de Cores
+A pasta `archived/` contém os arquivos antigos do site estático em Vanilla JS. Eles foram preservados apenas para referência histórica e não fazem parte da aplicação Vue atual.
 
-| Token | Hex | Uso |
-|---|---|---|
-| `--color-teal-900` | `#0d2e2b` | Background de cards escuros |
-| `--color-teal-800` | `#133b37` | Sidebar, botões primários, bottom nav ativo |
-| `--color-teal-600` | `#1e5c55` | Ícones e destaques |
-| `--color-teal-400` | `#2a9d8f` | Barras de progresso, bordas ativas |
-| `--color-teal-300` | `#4cc9bc` | Labels e labels em cards escuros |
-| `--color-green-accent` | `#3ddc97` | Badges positivos, tendências de alta |
-| `--color-red-accent` | `#e05252` | Despesas, tendências de queda |
+---
 
-### Convenção BEM
-```css
-/* Bloco */
-.goal-item-card { }
+## State Management com Pinia
 
-/* Elemento */
-.goal-item-card__title { }
-.goal-item-card__bar-fill { }
+O projeto usa **Pinia** para gerenciamento de estado reativo. Uma store básica `finance.js` foi configurada com:
 
-/* Modificador */
-.goal-item-card--completed { }
-.bottom-nav__item.is-active { }
+- **Estado**: saldo, despesas, metas
+- **Getters**: totais calculados, progresso das metas
+- **Ações**: adicionar/remover despesas, atualizar metas
+
+### Exemplo de uso em um componente:
+
+```javascript
+import { useFinanceStore } from '@/stores/finance'
+
+export default {
+  setup() {
+    const financeStore = useFinanceStore()
+
+    const addExpense = () => {
+      financeStore.addExpense({
+        description: 'Nova despesa',
+        amount: 50.00,
+        category: 'food'
+      })
+    }
+
+    return {
+      balance: financeStore.balance,
+      totalExpenses: financeStore.totalExpenses,
+      addExpense
+    }
+  }
+}
 ```
 
 ---
 
-## Próximos Passos
+## Próximos passos sugeridos
 
-- [ ] **Dados dinâmicos** — substituir conteúdo estático por chamadas a uma API REST ou mock via `fetch`
-- [ ] **Persistência local** — salvar transações e metas com `localStorage` / `IndexedDB`
-- [ ] **Gráficos interativos** — migrar SVGs estáticos para **Chart.js** ou **D3.js**
-- [ ] **Componentização** — extrair `<sidebar>` e `<bottom-nav>` para Web Components reutilizáveis
-- [ ] **Autenticação** — integração com OAuth 2.0 ou JWT para acesso seguro
-- [ ] **Notificações push** — alertas de metas e vencimentos via Push API
-- [ ] **Temas** — suporte a dark/light mode via `prefers-color-scheme`
+- [ ] Extrair componentes reutilizáveis para sidebar, topbar e cards
+- [ ] Migrar estilos de `css/` para componentes scoped ou CSS Modules
+- [ ] Adicionar persistência local com `localStorage` ou backend
+- [ ] Implementar dados reais via API ou mock JSON
+- [ ] Habilitar autenticação e rotas protegidas
 
 ---
 
